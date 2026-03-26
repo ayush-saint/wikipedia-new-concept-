@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Biodiversity Loss — Wikipedia New Concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#0e1208;--paper:#f7f4ed;--cream:#ece8de;
+  --green-deep:#1a3d2b;--green-mid:#2d6a4f;
+  --green-light:#52b788;--green-pale:#d8f3dc;
+  --rust:#c0392b;--amber:#c9973a;--gold:#e8c96a;
+  --muted:#6b6b5c;--faint:#a8a898;--border:#cdc9bc;
+  --shadow:rgba(14,18,8,0.12);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--paper);}
+::-webkit-scrollbar-thumb{background:var(--green-mid);border-radius:3px;}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.75;}
+
+/* ── SITE HEADER BAR ── */
+#site-header{
+  background:#0a2318;
+  border-bottom:2px solid rgba(82,183,136,0.3);
+  padding:0 2.5rem;
+  height:46px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:300;
+}
+.site-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.18rem;
+  font-weight:700;
+  color:var(--gold);
+  letter-spacing:0.02em;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.site-logo-icon{
+  width:28px;height:28px;
+  background:var(--green-light);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.78rem;font-weight:700;color:#0a2318;
+  font-family:'DM Mono',monospace;
+  flex-shrink:0;
+}
+.site-logo em{color:var(--green-light);font-style:normal;}
+.site-tagline{
+  font-size:0.67rem;
+  color:rgba(255,255,255,0.32);
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  font-family:'DM Mono',monospace;
+}
+
+/* HERO */
+#hero{position:relative;height:88vh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end;}
+#hero img.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;filter:brightness(0.55) saturate(1.1);}
+#hero .hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,18,8,0.92) 0%,rgba(14,18,8,0.4) 55%,transparent 100%);}
+#hero .hero-content{position:relative;z-index:2;padding:3rem 4rem 4rem;max-width:900px;animation:heroIn 1.1s cubic-bezier(0.22,1,0.36,1) both;}
+@keyframes heroIn{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
+.hero-eyebrow{display:inline-block;background:var(--green-light);color:var(--green-deep);font-size:0.7rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;padding:4px 12px;border-radius:2px;margin-bottom:1rem;}
+#hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,7vw,6rem);font-weight:700;color:white;line-height:1.0;letter-spacing:-0.02em;margin-bottom:1rem;}
+#hero h1 span{color:var(--green-light);}
+#hero p.hero-desc{font-size:1.05rem;color:rgba(255,255,255,0.8);max-width:620px;line-height:1.7;margin-bottom:1.5rem;}
+.hero-meta{display:flex;gap:1.5rem;flex-wrap:wrap;font-size:0.78rem;color:rgba(255,255,255,0.55);}
+.hero-meta strong{color:var(--green-light);}
+.hero-scroll{position:absolute;right:3rem;bottom:2.5rem;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,0.4);font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;}
+.scroll-line{width:1px;height:48px;background:rgba(255,255,255,0.25);animation:scrollPulse 2s ease-in-out infinite;}
+@keyframes scrollPulse{0%,100%{opacity:0.2;transform:scaleY(1);}50%{opacity:0.6;transform:scaleY(1.3);}}
+
+/* LAYOUT */
+#wrapper{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1fr 300px;}
+
+/* MAIN */
+#main{padding:3rem 3rem 4rem;animation:fadeUp 0.6s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* ARTICLE HEADER */
+.article-header{margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:3px solid var(--ink);}
+.article-title{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:700;line-height:1.1;letter-spacing:-0.02em;margin-bottom:0.3rem;}
+.article-title em{color:var(--green-mid);font-style:normal;}
+.article-sub{font-size:0.85rem;color:var(--muted);font-style:italic;margin-bottom:0.8rem;}
+
+/* TEXT */
+.lead{font-size:1.05rem;line-height:1.9;margin-bottom:1.2rem;}
+.lead b{color:var(--green-deep);}
+a{color:var(--green-mid);text-decoration:none;}
+a:hover{color:var(--rust);text-decoration:underline;}
+p{margin-bottom:1rem;font-size:0.93rem;}
+
+/* INFOBOX */
+.infobox{float:right;clear:right;margin:0 0 2rem 2.5rem;width:295px;border:1px solid var(--border);border-radius:8px;overflow:hidden;box-shadow:0 4px 24px var(--shadow);background:white;}
+.ib-header{background:var(--green-deep);color:white;padding:10px 14px;font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:700;text-align:center;}
+.ib-img{width:100%;height:180px;object-fit:cover;display:block;}
+.ib-caption{font-size:0.72rem;color:var(--muted);padding:5px 10px;text-align:center;font-style:italic;border-bottom:1px solid var(--border);background:var(--cream);}
+.ib-table{width:100%;border-collapse:collapse;}
+.ib-table td{padding:6px 12px;font-size:0.78rem;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.4;}
+.ib-table td:first-child{font-weight:600;background:rgba(0,0,0,0.02);width:42%;}
+.ib-table td:last-child{color:var(--muted);}
+.ib-table tr:last-child td{border-bottom:none;}
+
+/* BADGES */
+.badge{display:inline-block;border-radius:3px;padding:2px 7px;font-size:0.68rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;}
+.badge-cr{background:#fde8e4;color:#c0392b;}.badge-en{background:#fef3e2;color:#d35400;}.badge-vu{background:#fefce8;color:#b8860b;}
+.mono{font-family:'DM Mono',monospace;font-size:0.78rem;}
+
+/* HEADINGS */
+h2.sec{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;margin:2.5rem 0 1rem;padding-bottom:0.4rem;border-bottom:2px solid var(--border);display:flex;align-items:center;gap:0.8rem;}
+h2.sec .sec-num{font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--faint);font-weight:400;}
+h3.sub{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;margin:1.8rem 0 0.6rem;color:var(--green-deep);border-left:3px solid var(--green-light);padding-left:0.8rem;}
+
+/* PULLQUOTE */
+.pullquote{position:relative;margin:2rem -1rem;padding:1.8rem 2.5rem 1.8rem 3rem;background:var(--green-deep);border-radius:6px;color:white;overflow:hidden;}
+.pullquote::before{content:'\201C';position:absolute;left:0.8rem;top:-0.5rem;font-family:'Cormorant Garamond',serif;font-size:8rem;color:var(--green-light);opacity:0.25;line-height:1;}
+.pullquote p{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-style:italic;line-height:1.6;color:white;margin-bottom:0.6rem;}
+.pullquote cite{font-size:0.78rem;color:var(--green-light);font-style:normal;display:block;}
+
+/* PHOTO BREAKS */
+.photo-break{margin:2.5rem -3rem;position:relative;overflow:hidden;}
+.photo-break img{width:100%;height:420px;object-fit:cover;display:block;transition:transform 8s ease;}
+.photo-break:hover img{transform:scale(1.04);}
+.photo-break .cap{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,0.75),transparent);padding:1.5rem 2rem 1rem;color:rgba(255,255,255,0.85);font-size:0.78rem;font-style:italic;}
+
+/* PHOTO GRIDS */
+.pg2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1.5rem 0;}
+.pg3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:1.5rem 0;}
+.pstrip{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:1.5rem 0;}
+.pgfig{position:relative;overflow:hidden;border-radius:6px;box-shadow:0 2px 12px var(--shadow);}
+.pgfig img{width:100%;object-fit:cover;display:block;transition:transform 0.6s ease;}
+.pgfig:hover img{transform:scale(1.06);}
+.pg2 .pgfig img{height:220px;}
+.pg3 .pgfig img{height:170px;}
+.pstrip .pgfig img{height:255px;}
+.pgfig figcaption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,0.7),transparent);padding:0.8rem 0.8rem 0.5rem;color:rgba(255,255,255,0.88);font-size:0.7rem;font-style:italic;}
+
+/* STAT CARDS */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:2rem 0;clear:both;}
+.stat-card{background:white;border-radius:8px;border:1px solid var(--border);padding:1.2rem 1rem;text-align:center;position:relative;overflow:hidden;box-shadow:0 2px 10px var(--shadow);transition:transform 0.2s,box-shadow 0.2s;}
+.stat-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px var(--shadow);}
+.stat-card::after{content:'';position:absolute;top:0;left:0;right:0;height:4px;}
+.stat-card:nth-child(1)::after{background:var(--rust);}
+.stat-card:nth-child(2)::after{background:var(--green-mid);}
+.stat-card:nth-child(3)::after{background:var(--amber);}
+.stat-card:nth-child(4)::after{background:var(--green-deep);}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;line-height:1;margin-bottom:4px;}
+.stat-lbl{font-size:0.72rem;color:var(--muted);line-height:1.4;}
+
+/* DATA TABLE */
+.dtable{width:100%;border-collapse:collapse;font-size:0.82rem;margin:1rem 0 1.5rem;}
+.dtable caption{font-size:0.78rem;color:var(--muted);font-style:italic;text-align:left;padding-bottom:6px;}
+.dtable th{background:var(--green-deep);color:white;padding:9px 14px;text-align:left;font-weight:500;font-size:0.78rem;}
+.dtable td{padding:8px 14px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.dtable tr:nth-child(even) td{background:rgba(0,0,0,0.02);}
+.dtable tr:hover td{background:var(--green-pale);}
+
+/* TIMELINE */
+.timeline{margin:1.2rem 0 1.5rem 0.5rem;padding-left:1.5rem;list-style:none;border-left:2px solid var(--green-light);}
+.timeline li{position:relative;padding:0.5rem 0 0.5rem 1.2rem;font-size:0.85rem;}
+.timeline li::before{content:'';position:absolute;left:-7px;top:13px;width:12px;height:12px;border-radius:50%;background:var(--green-mid);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--green-mid);}
+.timeline li .yr{font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--amber);font-weight:500;margin-right:8px;}
+
+/* HOTSPOT CARDS */
+.hotspot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:1.5rem 0;}
+.hcard{background:white;border-radius:8px;overflow:hidden;border:1px solid var(--border);box-shadow:0 2px 12px var(--shadow);transition:transform 0.2s,box-shadow 0.2s;}
+.hcard:hover{transform:translateY(-4px);box-shadow:0 8px 24px var(--shadow);}
+.hcard img{width:100%;height:130px;object-fit:cover;display:block;}
+.hcard-body{padding:0.8rem;}
+.hcard-body h4{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;margin-bottom:3px;color:var(--green-deep);}
+.hcard-body p{font-size:0.75rem;color:var(--muted);margin:0;line-height:1.4;}
+
+/* TOC */
+.toc{float:left;margin:0 2rem 1.5rem 0;background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:1.2rem 1.4rem;min-width:200px;max-width:300px;font-size:0.82rem;}
+.toc-title{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;margin-bottom:0.7rem;display:flex;justify-content:space-between;color:var(--green-deep);}
+.toc-title span{font-family:'DM Sans';font-size:0.72rem;color:var(--green-mid);cursor:pointer;font-weight:400;}
+.toc ol{list-style:none;padding:0;counter-reset:tc;}
+.toc ol>li{counter-increment:tc;padding:3px 0;}
+.toc ol>li::before{content:counter(tc)'. ';color:var(--faint);font-family:'DM Mono',monospace;font-size:0.72rem;}
+.toc a{color:var(--muted);text-decoration:none;}
+.toc a:hover{color:var(--green-mid);}
+
+/* THREAT BARS */
+.tbar{margin-bottom:0.8rem;}
+.tbar-top{display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:4px;}
+.tbar-track{height:10px;background:var(--border);border-radius:5px;overflow:hidden;}
+.tbar-fill{height:100%;border-radius:5px;animation:barGrow 1.5s cubic-bezier(0.34,1.56,0.64,1) both;}
+@keyframes barGrow{from{width:0!important;}}
+.tbar-fill.red{background:linear-gradient(90deg,var(--rust),#e74c3c);}
+.tbar-fill.amber{background:linear-gradient(90deg,#c0831a,var(--amber));}
+.tbar-fill.green{background:linear-gradient(90deg,var(--green-deep),var(--green-mid));}
+.tbar-fill.teal{background:linear-gradient(90deg,#0a7271,#1ab5b0);}
+
+/* REFS */
+.refs{font-size:0.78rem;color:var(--muted);columns:2;column-gap:2rem;}
+.refs ol{padding-left:1.2rem;}
+.refs li{margin-bottom:0.4rem;line-height:1.5;break-inside:avoid;}
+.cf::after{content:'';display:table;clear:both;}
+
+/* RIGHT SIDEBAR */
+#sidebar{padding:2rem 1.5rem 2rem 1.2rem;border-left:1px solid var(--border);font-size:0.83rem;background:var(--cream);}
+.sw{margin-bottom:2rem;}
+.sw h4{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:700;color:var(--green-deep);padding-bottom:6px;border-bottom:2px solid var(--green-light);margin-bottom:1rem;}
+.sw-img{width:100%;height:140px;object-fit:cover;border-radius:6px;margin-bottom:0.7rem;display:block;box-shadow:0 2px 10px var(--shadow);}
+.sw-text{font-size:0.78rem;color:var(--muted);line-height:1.55;font-style:italic;}
+.rlink{display:block;padding:5px 0;border-bottom:1px dashed var(--border);color:var(--green-mid);font-size:0.8rem;text-decoration:none;transition:color 0.15s;}
+.rlink:hover{color:var(--rust);}
+.dyk{background:var(--green-pale);border:1px solid #a8d5b5;border-radius:6px;padding:1rem;font-size:0.8rem;font-style:italic;line-height:1.6;}
+.dyk strong{font-style:normal;color:var(--green-deep);}
+.mini-gallery{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:0.5rem;}
+.mini-gallery img{width:100%;height:72px;object-fit:cover;border-radius:4px;display:block;transition:opacity 0.2s;cursor:pointer;}
+.mini-gallery img:hover{opacity:0.82;}
+
+/* FOOTER */
+footer{background:var(--green-deep);color:rgba(255,255,255,0.55);padding:2rem 3rem;border-top:3px solid var(--green-light);}
+.footer-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;max-width:1320px;margin:0 auto 0.8rem;}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--gold);}
+.footer-links{display:flex;gap:1.5rem;flex-wrap:wrap;}
+.footer-links a{color:rgba(255,255,255,0.55);text-decoration:none;cursor:pointer;transition:color 0.2s;border:none;background:none;font-family:'DM Sans',sans-serif;font-size:inherit;}
+.footer-links a:hover{color:var(--green-light);}
+.footer-copy{text-align:center;opacity:0.4;font-size:0.72rem;margin-top:0.5rem;}
+
+/* ── MODALS ── */
+.modal-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(8,26,17,0.78);
+  backdrop-filter:blur(5px);
+  z-index:1000;
+  align-items:center;justify-content:center;
+  padding:1rem;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--paper);
+  border-radius:12px;
+  max-width:620px;width:100%;
+  max-height:82vh;overflow-y:auto;
+  box-shadow:0 32px 90px rgba(0,0,0,0.5);
+  animation:slideUp 0.3s cubic-bezier(0.22,1,0.36,1);
+  position:relative;
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+.modal-header{
+  background:var(--green-deep);
+  padding:1.3rem 1.8rem;
+  display:flex;align-items:center;justify-content:space-between;
+  border-radius:12px 12px 0 0;
+  position:sticky;top:0;z-index:2;
+}
+.modal-header h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.45rem;font-weight:700;color:white;
+  display:flex;align-items:center;gap:0.6rem;
+}
+.modal-close{
+  background:rgba(255,255,255,0.1);border:none;color:white;
+  width:32px;height:32px;border-radius:50%;
+  cursor:pointer;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:background 0.2s;flex-shrink:0;
+  font-family:sans-serif;
+}
+.modal-close:hover{background:rgba(255,255,255,0.25);}
+.modal-body{padding:1.8rem;font-size:0.88rem;line-height:1.78;color:var(--ink);}
+.modal-body h3{
+  font-family:'Cormorant Garamond',serif;font-size:1.1rem;
+  color:var(--green-deep);margin:1.3rem 0 0.45rem;font-weight:700;
+}
+.modal-body h3:first-child{margin-top:0;}
+.modal-body p{margin-bottom:0.8rem;font-size:0.87rem;}
+.modal-body ul{padding-left:1.3rem;margin-bottom:0.9rem;}
+.modal-body ul li{margin-bottom:0.35rem;font-size:0.87rem;}
+.modal-body a{color:var(--green-mid);}
+.modal-highlight{
+  background:var(--green-pale);
+  border-left:3px solid var(--green-mid);
+  border-radius:0 5px 5px 0;
+  padding:0.8rem 1.1rem;
+  margin:0 0 1rem;
+  font-size:0.84rem;color:var(--green-deep);
+}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1rem 0;}
+.cc{background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:1rem;text-align:center;}
+.cc-icon{font-size:1.6rem;margin-bottom:5px;}
+.cc-label{font-size:0.7rem;color:var(--muted);display:block;margin-bottom:3px;}
+.cc-val{font-size:0.82rem;font-weight:600;color:var(--green-deep);}
+
+@media(max-width:1000px){
+  #wrapper{grid-template-columns:1fr;}
+  #sidebar{display:none;}
+  .infobox{float:none;width:100%;margin:0 0 1.5rem;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .hotspot-grid{grid-template-columns:repeat(2,1fr);}
+  .pg3{grid-template-columns:1fr 1fr;}
+  .pstrip{grid-template-columns:1fr 1fr;}
+  #main{padding:2rem 1.5rem;}
+  .contact-grid{grid-template-columns:1fr;}
+  .site-tagline{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════
+     WIKIPEDIA NEW CONCEPT — TOP BAR
+     ══════════════════════ -->
+<header id="site-header">
+  <div class="site-logo">
+    <div class="site-logo-icon">W</div>
+    Wikipedia <em>&nbsp;New&nbsp;Concept</em>
+  </div>
+  <div class="site-tagline">The Free Encyclopaedia &nbsp;·&nbsp; Reimagined</div>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <img class="hero-bg" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1800&q=80" alt="Dense tropical rainforest"/>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Featured Article · Environment</span>
+    <h1>Biodiversity<br/><span>Loss</span></h1>
+    <p class="hero-desc">The accelerating collapse of life's variety on Earth — its causes, scale, and consequences for the living planet.</p>
+    <div class="hero-meta">
+      <span><strong>~1 million</strong> species threatened</span>
+      <span><strong>69%</strong> wildlife decline since 1970</span>
+      <span><strong>6th</strong> mass extinction underway</span>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div>Scroll</div>
+</section>
+
+<div id="wrapper">
+<main id="main">
+
+  <div class="article-header">
+    <h1 class="article-title"><em>Biodiversity</em> Loss</h1>
+    <p class="article-sub">Last edited 26 March 2026</p>
+  </div>
+
+  <div class="infobox">
+    <div class="ib-header">Biodiversity Loss</div>
+    <img class="ib-img" src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=600&q=80" alt="Endangered animal"/>
+    <div class="ib-caption">Wildlife populations face mounting extinction pressures worldwide</div>
+    <table class="ib-table">
+      <tr><td>Status</td><td><span class="badge badge-cr">Critical</span></td></tr>
+      <tr><td>Scale</td><td>Global / Planetary</td></tr>
+      <tr><td>Ext. rate</td><td><span class="mono">1,000×</span> above natural</td></tr>
+      <tr><td>At risk</td><td>~1,000,000+ species</td></tr>
+      <tr><td>Wildlife loss</td><td>69% since 1970</td></tr>
+      <tr><td>Primary driver</td><td><a href="#">Habitat destruction</a></td></tr>
+      <tr><td>UN Framework</td><td><a href="#">CBD Kunming–Montreal</a></td></tr>
+      <tr><td>IPBES report</td><td><a href="#">2019 Global Assessment</a></td></tr>
+    </table>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Contents <span>[hide]</span></div>
+    <ol>
+      <li><a href="#s1">Overview</a></li>
+      <li><a href="#s2">Scale &amp; Magnitude</a></li>
+      <li><a href="#s3">Causes</a></li>
+      <li><a href="#s4">Effects on Ecosystems</a></li>
+      <li><a href="#s5">Biodiversity Hotspots</a></li>
+      <li><a href="#s6">Marine Biodiversity</a></li>
+      <li><a href="#s7">Historical Timeline</a></li>
+      <li><a href="#s8">Conservation Efforts</a></li>
+      <li><a href="#s9">International Policy</a></li>
+      <li><a href="#s10">References</a></li>
+    </ol>
+  </div>
+
+  <p class="lead" id="s1"><b>Biodiversity loss</b> refers to the sustained, human-driven decline in the variety and abundance of life on Earth — spanning species diversity, genetic variation, and ecosystem integrity. Scientists widely characterise the present era as the planet's <a href="#">sixth mass extinction</a>, the first to be caused primarily by a single species: <em>Homo sapiens</em>.</p>
+  <p>The <a href="#">Intergovernmental Science-Policy Platform on Biodiversity and Ecosystem Services (IPBES)</a> estimated in its landmark 2019 Global Assessment that approximately <b>one million species</b> are threatened with extinction, many within decades. The current extinction rate is 100–1,000 times higher than the natural background rate.</p>
+
+  <div class="cf"></div>
+
+  <div class="stat-row" id="s2">
+    <div class="stat-card"><div class="stat-num">69%</div><div class="stat-lbl">Vertebrate wildlife decline since 1970 (WWF Living Planet Index, 2022)</div></div>
+    <div class="stat-card"><div class="stat-num">1M+</div><div class="stat-lbl">Species threatened with extinction globally (IPBES, 2019)</div></div>
+    <div class="stat-card"><div class="stat-num">75%</div><div class="stat-lbl">Land area significantly altered by human activity</div></div>
+    <div class="stat-card"><div class="stat-num">40%</div><div class="stat-lbl">Amphibian species at risk — most threatened vertebrate class on Earth</div></div>
+  </div>
+
+  <div class="photo-break">
+    <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=1400&q=80" alt="Rainforest canopy"/>
+    <div class="cap">Aerial view of Amazonian rainforest — home to an estimated 10% of all species on Earth, losing approximately 10,000 sq km annually to agriculture and development.</div>
+  </div>
+
+  <h2 class="sec" id="s3"><span class="sec-num">2.</span> Causes of Biodiversity Loss</h2>
+  <p>The IPBES identifies five direct drivers of biodiversity loss, frequently acting in synergy to amplify their individual impacts. Underlying these are deeper indirect drivers: demographic growth, unsustainable consumption patterns, governance failures, and economic systems that externalise environmental costs.</p>
+
+  <table class="dtable">
+    <caption>Table 1 — Primary direct drivers of global biodiversity loss (IPBES, 2019)</caption>
+    <thead><tr><th>Driver</th><th>Impact Level</th><th>Most Affected Biome</th><th>Trend</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#">Habitat loss &amp; land change</a></td><td><span class="badge badge-cr">Very High</span></td><td>Tropical forests, Wetlands</td><td>↑ Worsening</td></tr>
+      <tr><td><a href="#">Overexploitation</a></td><td><span class="badge badge-en">High</span></td><td>Marine, Freshwater</td><td>↑ Worsening</td></tr>
+      <tr><td><a href="#">Climate change</a></td><td><span class="badge badge-en">High</span></td><td>Polar, Coral reefs</td><td>↑↑ Rapidly worsening</td></tr>
+      <tr><td><a href="#">Pollution</a></td><td><span class="badge badge-vu">Medium–High</span></td><td>Freshwater, Coastal</td><td>↑ Worsening</td></tr>
+      <tr><td><a href="#">Invasive alien species</a></td><td><span class="badge badge-vu">Medium</span></td><td>Islands, Freshwater</td><td>→ Cumulative</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pg2">
+    <figure class="pgfig"><img src="https://images.unsplash.com/photo-1547970810-dc1eac37d174?w=700&q=80" alt="Deforestation"/><figcaption>Deforestation for palm oil — Borneo, Indonesia. One of the world's most biodiverse landscapes destroyed for monoculture.</figcaption></figure>
+    <figure class="pgfig"><img src="https://images.unsplash.com/photo-1621451537084-482c73073a0f?w=700&q=80" alt="Air pollution"/><figcaption>Industrial pollution — nitrogen deposition and chemical runoff devastate freshwater and coastal biodiversity.</figcaption></figure>
+  </div>
+
+  <h3 class="sub">Habitat Destruction</h3>
+  <p>Land-use change — conversion of natural habitats to agriculture, urban development, and infrastructure — is the single greatest driver of terrestrial biodiversity loss. Since 1700, roughly <b>50% of all natural habitats</b> have been converted. Tropical and subtropical forests, harbouring more than half of all terrestrial species, bear the greatest losses.</p>
+
+  <h3 class="sub">Climate Change</h3>
+  <p>Climate change acts as both independent driver and amplifier of other stressors. Rising sea temperatures trigger mass coral bleaching events. The Great Barrier Reef has experienced eight mass bleaching events since 1998. At 1.5°C of warming, 70–90% of coral reefs will be lost; above 2°C, over 99% face destruction.</p>
+
+  <div class="pullquote">
+    <p>"We are eroding the very foundations of our economies, livelihoods, food security, health and quality of life worldwide."</p>
+    <cite>— Sir Robert Watson, IPBES Chair · Global Assessment Report, 2019</cite>
+  </div>
+
+  <h2 class="sec" id="s4"><span class="sec-num">3.</span> Effects on Ecosystems</h2>
+  <p>Biodiversity underpins the ecosystem services upon which human civilisation depends. As species are lost, ecosystems become simplified, less resilient, and prone to abrupt collapse. The relationship between biodiversity and ecosystem function frequently exhibits threshold effects — gradual species loss may have limited measurable impact until a tipping point triggers catastrophic change.</p>
+
+  <div class="pg3">
+    <figure class="pgfig"><img src="https://images.unsplash.com/photo-1518399681705-1c1a55e5e883?w=500&q=80" alt="Bleached coral reef"/><figcaption>Bleached coral — Great Barrier Reef. Coral hosts 25% of all marine species on just 0.1% of ocean floor.</figcaption></figure>
+    <figure class="pgfig"><img src="https://images.unsplash.com/photo-1560275619-4cc5fa59d3ae?w=500&q=80" alt="Drought cracked earth"/><figcaption>Soil degradation and desertification — loss of plant diversity accelerates erosion and land collapse.</figcaption></figure>
+    <figure class="pgfig"><img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=500&q=80" alt="Old-growth forest"/><figcaption>Old-growth temperate forest — irreplaceable carbon stores and biodiversity reservoirs impossible to recreate.</figcaption></figure>
+  </div>
+
+  <p>The <a href="#">Millennium Ecosystem Assessment</a> (2005) documented the degradation of 60% of ecosystem services examined. Downstream effects include reduced <a href="#">pollination</a> affecting food security, disrupted <a href="#">water cycles</a>, loss of natural disease regulation, and weakened resilience to floods, droughts, and wildfires.</p>
+
+  <div class="photo-break">
+    <img src="https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?w=1400&q=80" alt="Wildlife in natural habitat"/>
+    <div class="cap">African elephant — flagship species of savanna ecosystems. Poaching and habitat loss have halved elephant populations across Africa since 1979.</div>
+  </div>
+
+  <h2 class="sec" id="s5"><span class="sec-num">4.</span> Biodiversity Hotspots</h2>
+  <p>Conservation biologist <a href="#">Norman Myers</a> introduced the concept of <b>biodiversity hotspots</b> in 1988 — regions of exceptional endemic species concentration under disproportionate threat. The Critical Ecosystem Partnership Fund recognises <b>36 global hotspots</b>, covering only <b>2.5%</b> of Earth's land yet containing over 50% of all plant species and 77% of all terrestrial vertebrates as endemic.</p>
+
+  <div class="hotspot-grid">
+    <div class="hcard"><img src="https://images.unsplash.com/photo-1597466599360-3b9775841aec?w=500&q=80" alt="Sundaland"/><div class="hcard-body"><h4>Sundaland, SE Asia</h4><p>25,000+ endemic plants. Only 7% of original habitat remains. Primary threat: palm oil expansion and logging.</p></div></div>
+    <div class="hcard"><img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=500&q=80" alt="Madagascar"/><div class="hcard-body"><h4>Madagascar</h4><p>90% of species found nowhere else on Earth. Slash-and-burn farming chief driver of collapse.</p></div></div>
+    <!-- ✅ UPDATED: cerradobrazil.png -->
+    <div class="hcard"><img src="cerradobrazil.png" alt="Cerrado"/><div class="hcard-body"><h4>Cerrado, Brazil</h4><p>11,627 endemic species in the world's most biodiverse savanna. Over 80% original vegetation lost.</p></div></div>
+    <!-- ✅ UPDATED: westernghatsindia.png -->
+    <div class="hcard"><img src="westernghatsindia.png" alt="Western Ghats"/><div class="hcard-body"><h4>Western Ghats, India</h4><p>5,916 endemic species across one of Asia's oldest mountain ranges. Mining and urbanisation major threats.</p></div></div>
+    <div class="hcard"><img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=500&q=80" alt="Mediterranean"/><div class="hcard-body"><h4>Mediterranean Basin</h4><p>13,033 endemic plants; only 5% original habitat survives. Wildfire frequency increasing with climate change.</p></div></div>
+    <!-- ✅ UPDATED: indoburma.png -->
+    <div class="hcard"><img src="indoburma.png" alt="Indo-Burma"/><div class="hcard-body"><h4>Indo-Burma</h4><p>7,000+ endemic species. One of the IUCN's most threatened hotspots. Hunting and agriculture dominant threats.</p></div></div>
+  </div>
+
+  <h2 class="sec" id="s6"><span class="sec-num">5.</span> Marine Biodiversity Crisis</h2>
+  <p>Oceans, covering 71% of Earth's surface, harbour an estimated 250,000 known species — yet perhaps two-thirds of marine life remains undescribed. Marine biodiversity faces an overlapping set of threats distinct from terrestrial systems, including overfishing, deep-sea mining, plastic pollution, and ocean acidification driven by CO₂ absorption.</p>
+
+  <div class="pstrip">
+    <figure class="pgfig"><img src="https://images.unsplash.com/photo-1583212292454-1fe6229603b7?w=800&q=80" alt="Coral reef"/><figcaption>Indo-Pacific coral reef — hosts 25% of all marine species on 0.1% of ocean floor</figcaption></figure>
+    <figure class="pgfig"><img src="https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=400&q=80" alt="Sea turtle"/><figcaption>Green sea turtle — endangered by fishing bycatch, plastic ingestion, and beach loss</figcaption></figure>
+    <figure class="pgfig"><img src="https://images.unsplash.com/photo-1498623116890-37e912163d5d?w=400&q=80" alt="Ocean plastic"/><figcaption>Marine plastic — 8 million metric tons enter oceans each year; lethal to wildlife</figcaption></figure>
+  </div>
+
+  <p>The <a href="#">FAO</a> estimates over <b>35% of global fish stocks</b> are now harvested at biologically unsustainable levels, compared to just 10% in 1974. Industrial trawling disturbs vast areas of seabed, destroying structural habitats for decades. Ocean pH has fallen by 0.1 units since industrialisation — representing a 26% increase in acidity — threatening shell-forming organisms from corals to plankton.</p>
+
+  <h2 class="sec" id="s7"><span class="sec-num">6.</span> Historical Timeline</h2>
+  <ul class="timeline">
+    <li><span class="yr">1662</span>Extinction of the <a href="#">dodo</a> on Mauritius — an early warning of human-driven species loss through hunting and introduced predators.</li>
+    <li><span class="yr">1768</span>Steller's sea cow hunted to extinction just 27 years after European discovery of the species.</li>
+    <li><span class="yr">1914</span>Last passenger pigeon dies in captivity — once the most abundant bird in North America, with flocks of billions.</li>
+    <li><span class="yr">1948</span><a href="#">IUCN</a> founded — first global framework for species status assessment.</li>
+    <li><span class="yr">1964</span>The <a href="#">IUCN Red List</a> established — today the world's most comprehensive biodiversity inventory.</li>
+    <li><span class="yr">1980</span>Norman Myers publishes <em>The Sinking Ark</em> — first quantitative estimates of accelerating extinction rates.</li>
+    <li><span class="yr">1992</span><a href="#">Convention on Biological Diversity</a> (CBD) signed at Rio Earth Summit by 150 nations.</li>
+    <li><span class="yr">2005</span><a href="#">Millennium Ecosystem Assessment</a> documents degradation of 60% of examined ecosystem services.</li>
+    <li><span class="yr">2019</span>Landmark <a href="#">IPBES Global Assessment</a> warns of 1 million species under threat; triggers global attention.</li>
+    <li><span class="yr">2022</span><a href="#">Kunming-Montreal GBF</a> agreed — "30×30" target to protect 30% of land and ocean by 2030.</li>
+  </ul>
+
+  <div class="photo-break">
+    <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1400&q=80" alt="African landscape"/>
+    <div class="cap">African savanna — the Serengeti supports one of the last intact large-mammal migrations on Earth, yet habitat fragmentation increasingly threatens this ancient ecosystem.</div>
+  </div>
+
+  <h2 class="sec" id="s8"><span class="sec-num">7.</span> Conservation Efforts</h2>
+  <p>Responses to biodiversity loss span local community stewardship to global multilateral frameworks. Protected areas currently cover approximately <b>17% of land and 8% of ocean</b> globally — well short of the <b>30×30</b> target set by the Kunming-Montreal Framework, and even further from what many scientists consider ecologically necessary.</p>
+
+  <div class="pg2">
+    <figure class="pgfig"><img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=700&q=80" alt="Tree planting"/><figcaption>Community reforestation programme — the Bonn Challenge aims to restore 350 million hectares of degraded forest by 2030.</figcaption></figure>
+    <!-- ✅ UPDATED: marineprotectedarea.png -->
+    <figure class="pgfig"><img src="marineprotectedarea.png" alt="Marine protected area"/><figcaption>Marine protected area — Palau National Marine Sanctuary protects 500,000 sq km of Pacific Ocean from commercial fishing.</figcaption></figure>
+  </div>
+
+  <p>Emerging conservation approaches include <a href="#">Payment for Ecosystem Services (PES)</a>, debt-for-nature swaps, <a href="#">rewilding</a> large landscapes, and conservation genomics. The <a href="#">Svalbard Global Seed Vault</a>, opened in 2008, conserves over 1.3 million seed samples as insurance against agricultural biodiversity collapse.</p>
+
+  <div class="pg3">
+    <figure class="pgfig"><img src="https://images.unsplash.com/photo-1473773508845-188df298d2d1?w=500&q=80" alt="Agroforestry"/><figcaption>Agroforestry — integrating trees and biodiversity into food production landscapes.</figcaption></figure>
+    <figure class="pgfig"><img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=500&q=80" alt="Renewable energy"/><figcaption>Clean energy transition — essential to halt the climate component of biodiversity loss.</figcaption></figure>
+    <figure class="pgfig"><img src="https://images.unsplash.com/photo-1425913397330-cf8af2ff40a1?w=500&q=80" alt="River restoration"/><figcaption>River restoration — reconnecting fragmented freshwater habitats for migratory species.</figcaption></figure>
+  </div>
+
+  <h2 class="sec" id="s9"><span class="sec-num">8.</span> International Policy</h2>
+  <p>The <a href="#">Convention on Biological Diversity (CBD)</a> remains the principal international legal instrument for biodiversity governance, with 196 parties. Its <a href="#">Kunming-Montreal Global Biodiversity Framework</a> (GBF), adopted at COP15 in December 2022, sets 23 global targets for 2030, including mobilising $200 billion per year in biodiversity finance.</p>
+  <p>The <a href="#">CITES</a> regulates international wildlife trade through permits covering approximately 40,000 species. <a href="#">IPBES</a> provides the scientific assessments underpinning policy-making, analogous to the IPCC in climate governance.</p>
+
+  <h2 class="sec" id="s10"><span class="sec-num">9.</span> References</h2>
+  <div class="refs">
+    <ol>
+      <li>IPBES (2019). <em>Global Assessment Report on Biodiversity and Ecosystem Services.</em> Bonn.</li>
+      <li>WWF (2022). <em>Living Planet Report 2022.</em> Gland: WWF.</li>
+      <li>Myers, N. et al. (2000). Biodiversity hotspots. <em>Nature</em>, 403, 853–858.</li>
+      <li>Ceballos, G. et al. (2017). Biological annihilation. <em>PNAS</em>, 114(30).</li>
+      <li>Hallmann, C.A. et al. (2017). 75%+ decline in flying insect biomass. <em>PLOS ONE</em>.</li>
+      <li>FAO (2022). <em>State of World Fisheries.</em> Rome: FAO.</li>
+      <li>Millennium Ecosystem Assessment (2005). <em>Ecosystems and Human Well-being.</em> Island Press.</li>
+      <li>CBD (2022). <em>Kunming-Montreal GBF.</em> Montreal: CBD.</li>
+      <li>Dirzo, R. et al. (2014). Defaunation. <em>Science</em>, 345(6195).</li>
+      <li>Pimm, S.L. et al. (2014). Rates of extinction. <em>Science</em>, 344(6187).</li>
+    </ol>
+  </div>
+
+</main>
+
+<!-- RIGHT SIDEBAR -->
+<aside id="sidebar">
+  <div class="sw">
+    <h4>In the News</h4>
+    <img class="sw-img" src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=400&q=80" alt="Wildlife news"/>
+    <p class="sw-text">New IPBES nexus report (2024) links biodiversity loss, climate change, land degradation and pollution as deeply interconnected crises requiring integrated solutions.</p>
+  </div>
+  <div class="sw">
+    <h4>Key Threats</h4>
+    <div class="tbar"><div class="tbar-top"><span>Habitat Loss</span><span>50%</span></div><div class="tbar-track"><div class="tbar-fill red" style="width:50%"></div></div></div>
+    <div class="tbar"><div class="tbar-top"><span>Overexploitation</span><span>24%</span></div><div class="tbar-track"><div class="tbar-fill amber" style="width:24%"></div></div></div>
+    <div class="tbar"><div class="tbar-top"><span>Climate Change</span><span>19%</span></div><div class="tbar-track"><div class="tbar-fill amber" style="width:19%"></div></div></div>
+    <div class="tbar"><div class="tbar-top"><span>Invasive Species</span><span>14%</span></div><div class="tbar-track"><div class="tbar-fill green" style="width:14%"></div></div></div>
+    <div class="tbar"><div class="tbar-top"><span>Pollution</span><span>11%</span></div><div class="tbar-track"><div class="tbar-fill teal" style="width:11%"></div></div></div>
+    <p style="font-size:0.68rem;color:var(--faint);margin-top:6px;">Source: IPBES (2019). Drivers are non-exclusive.</p>
+  </div>
+  <div class="sw">
+    <h4>Did You Know?</h4>
+    <div class="dyk"><strong>Amphibians</strong> are the most threatened vertebrate class — over 40% of species face extinction from the fungal disease <em>Batrachochytrium dendrobatidis</em> and habitat loss.</div>
+  </div>
+  <div class="sw">
+    <h4>Photo Gallery</h4>
+    <div class="mini-gallery">
+      <img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=200&q=70" alt="Fox"/>
+      <img src="https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=200&q=70" alt="Elephant"/>
+      <img src="https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=200&q=70" alt="Sea turtle"/>
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200&q=70" alt="Forest"/>
+    </div>
+  </div>
+  <div class="sw">
+    <h4>Related Articles</h4>
+    <a class="rlink" href="#">Sixth Mass Extinction</a>
+    <a class="rlink" href="#">IUCN Red List</a>
+    <a class="rlink" href="#">Defaunation</a>
+    <a class="rlink" href="#">Coral Bleaching</a>
+    <a class="rlink" href="#">Insect Decline</a>
+    <a class="rlink" href="#">Rewilding</a>
+    <a class="rlink" href="#">30×30 Pledge</a>
+    <a class="rlink" href="#">Ecosystem Services</a>
+  </div>
+  <div class="sw">
+    <h4>Key Organisations</h4>
+    <a class="rlink" href="#"><strong>IPBES</strong> — Science-Policy Platform</a>
+    <a class="rlink" href="#"><strong>IUCN</strong> — Conservation of Nature</a>
+    <a class="rlink" href="#"><strong>WWF</strong> — World Wildlife Fund</a>
+    <a class="rlink" href="#"><strong>CBD</strong> — Biological Diversity</a>
+    <a class="rlink" href="#"><strong>CITES</strong> — Wildlife Trade</a>
+  </div>
+</aside>
+</div>
+
+<!-- ══════ FOOTER ══════ -->
+<footer>
+  <div class="footer-row">
+    <div class="footer-logo">Wikipedia New Concept</div>
+    <div class="footer-links">
+      <a onclick="openModal('privacy')">Privacy Policy</a>
+      <a onclick="openModal('terms')">Terms of Use</a>
+      <a onclick="openModal('about')">About</a>
+      <a onclick="openModal('disclaimers')">Disclaimers</a>
+      <a onclick="openModal('contact')">Contact</a>
+    </div>
+  </div>
+  <p class="footer-copy">Text available under Creative Commons Attribution-ShareAlike 4.0. Images via Unsplash (free to use). Wikipedia New Concept® — March 2026</p>
+</footer>
+
+
+<!-- ══════════════════════
+     MODALS
+     ══════════════════════ -->
+
+<!-- PRIVACY POLICY -->
+<div class="modal-overlay" id="modal-privacy" onclick="overlayClose(event,'privacy')">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>🔒 Privacy Policy</h2>
+      <button class="modal-close" onclick="closeModal('privacy')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-highlight">Last updated: March 2026 · Effective immediately upon use of this site.</div>
+      <h3>What We Collect</h3>
+      <p>Wikipedia New Concept collects minimal data necessary to operate the encyclopaedia. This includes standard server logs (IP addresses, browser type, pages visited) retained for a maximum of 90 days for security purposes only.</p>
+      <h3>What We Do Not Collect</h3>
+      <ul>
+        <li>We do not require account registration to read any article.</li>
+        <li>We do not sell, rent, or share personal data with third parties.</li>
+        <li>We do not use advertising trackers or behavioural profiling.</li>
+        <li>We do not use cookies beyond basic session functionality.</li>
+      </ul>
+      <h3>Third-Party Images</h3>
+      <p>Images are served from Unsplash's CDN. When your browser loads an image, a standard request is sent to Unsplash's servers. Please refer to <a href="https://unsplash.com/privacy" target="_blank">Unsplash's Privacy Policy</a> for their data practices.</p>
+      <h3>Your Rights</h3>
+      <p>You have the right to request access to, correction of, or deletion of any personal data we hold. To exercise these rights, please use the Contact page.</p>
+      <h3>Changes to This Policy</h3>
+      <p>We may update this policy periodically. Continued use of the site constitutes acceptance of any updated policy. Material changes will be announced on the Main Page.</p>
+    </div>
+  </div>
+</div>
+
+<!-- TERMS OF USE -->
+<div class="modal-overlay" id="modal-terms" onclick="overlayClose(event,'terms')">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>📋 Terms of Use</h2>
+      <button class="modal-close" onclick="closeModal('terms')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-highlight">By using Wikipedia New Concept, you agree to these terms. If you do not agree, please discontinue use.</div>
+      <h3>Licence</h3>
+      <p>All article text is available under the <strong>Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)</strong> licence. You are free to share and adapt the material for any purpose, provided you give appropriate credit and distribute under the same licence.</p>
+      <h3>Accuracy &amp; Reliability</h3>
+      <p>Wikipedia New Concept strives for accuracy but makes no warranties regarding completeness or correctness. Articles may contain errors or outdated data. Do not rely solely on this encyclopaedia for medical, legal, financial, or safety-critical decisions.</p>
+      <h3>Prohibited Uses</h3>
+      <ul>
+        <li>Reproducing content for commercial purposes without attribution.</li>
+        <li>Using the platform to spread misinformation or manipulated content.</li>
+        <li>Automated bulk scraping or downloading of content.</li>
+        <li>Attempting to circumvent security or access controls.</li>
+      </ul>
+      <h3>External Links</h3>
+      <p>This site may link to external websites. Wikipedia New Concept is not responsible for the content or privacy practices of any linked site.</p>
+      <h3>Governing Law</h3>
+      <p>These terms are governed by applicable international law. Disputes will be resolved through good-faith negotiation wherever possible.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="modal-overlay" id="modal-about" onclick="overlayClose(event,'about')">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>🌿 About Wikipedia New Concept</h2>
+      <button class="modal-close" onclick="closeModal('about')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-highlight">A reimagined encyclopaedia — editorial-quality design meets open, freely accessible knowledge.</div>
+      <h3>Our Mission</h3>
+      <p>Wikipedia New Concept exists to make knowledge not just accessible, but <em>beautiful</em>. We believe that how information is presented shapes how deeply it is understood. Every article is crafted with the care of a magazine feature while maintaining encyclopaedic rigour.</p>
+      <h3>What Makes Us Different</h3>
+      <ul>
+        <li><strong>Visual-first design</strong> — immersive photography, data visualisations, and rich layouts.</li>
+        <li><strong>Editorial rigour</strong> — all facts sourced to peer-reviewed literature or primary institutional data.</li>
+        <li><strong>Open access</strong> — every article is free, forever, with no paywalls or subscriptions.</li>
+        <li><strong>Living documents</strong> — articles updated continuously as new data emerges.</li>
+      </ul>
+      <h3>Coverage</h3>
+      <p>Current focus areas include Environment &amp; Ecology, Science &amp; Technology, History, and Global Policy. New featured articles are published weekly, with plans to expand across all major knowledge domains.</p>
+      <h3>How to Contribute</h3>
+      <p>We welcome contributions from researchers, writers, and subject experts. To propose an article or correction, please use the Contact form. All contributions are reviewed by our editorial team before publication.</p>
+    </div>
+  </div>
+</div>
+
+<!-- DISCLAIMERS -->
+<div class="modal-overlay" id="modal-disclaimers" onclick="overlayClose(event,'disclaimers')">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>⚠️ Disclaimers</h2>
+      <button class="modal-close" onclick="closeModal('disclaimers')">✕</button>
+    </div>
+    <div class="modal-body">
+      <h3>No Warranty</h3>
+      <p>Wikipedia New Concept is provided "as is" without any express or implied warranties. We make no guarantee the site will be continuously available, error-free, or that information will be current at the time of reading.</p>
+      <h3>Not Professional Advice</h3>
+      <p>Nothing on this site constitutes medical, legal, financial, environmental, or any other form of professional advice. Always consult a qualified professional for decisions in these domains.</p>
+      <h3>Scientific Information</h3>
+      <p>Scientific data and statistics are sourced from peer-reviewed literature and institutional reports cited at the end of each article. Science evolves — figures may be superseded by newer research. We update articles when significant findings emerge.</p>
+      <h3>Image Rights</h3>
+      <p>All photographs are sourced from Unsplash under their free-to-use licence. Wikipedia New Concept does not claim ownership of any images displayed.</p>
+      <h3>External Sources</h3>
+      <p>Links to external organisations (IPBES, WWF, IUCN, FAO, etc.) are for reference only. Wikipedia New Concept has no affiliation with these organisations.</p>
+      <h3>Limitation of Liability</h3>
+      <p>Wikipedia New Concept and its contributors shall not be liable for any damages arising from use of, or inability to use, this site or its content.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="modal-overlay" id="modal-contact" onclick="overlayClose(event,'contact')">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>✉️ Contact Us</h2>
+      <button class="modal-close" onclick="closeModal('contact')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>We welcome feedback, corrections, article suggestions, and collaboration enquiries. Please reach out through the most appropriate channel below.</p>
+      <div class="contact-grid">
+        <!-- ✅ UPDATED: all contact emails → ayushkumar.developer.dev@gmail.com -->
+        <div class="cc"><div class="cc-icon">✏️</div><span class="cc-label">Editorial &amp; Corrections</span><div class="cc-val">ayushkumar.developer.dev@gmail.com</div></div>
+        <div class="cc"><div class="cc-icon">🤝</div><span class="cc-label">Partnerships</span><div class="cc-val">ayushkumar.developer.dev@gmail.com</div></div>
+        <div class="cc"><div class="cc-icon">⚖️</div><span class="cc-label">Legal &amp; Privacy</span><div class="cc-val">ayushkumar.developer.dev@gmail.com</div></div>
+        <div class="cc"><div class="cc-icon">🐛</div><span class="cc-label">Technical Issues</span><div class="cc-val">ayushkumar.developer.dev@gmail.com</div></div>
+      </div>
+      <h3>Response Times</h3>
+      <p>Editorial queries: typically within 5 business days. Legal matters: within 2 business days. Technical issues: within 24 hours.</p>
+      <h3>Propose an Article</h3>
+      <p>Email <strong>ayushkumar.developer.dev@gmail.com</strong> with subject line <span class="mono">[PROPOSE]</span> followed by your suggested title. Include key sources you believe should be referenced.</p>
+    </div>
+  </div>
+</div>
+
+
+<script>
+function openModal(id){
+  document.getElementById('modal-'+id).classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(id){
+  document.getElementById('modal-'+id).classList.remove('open');
+  document.body.style.overflow='';
+}
+function overlayClose(e,id){
+  if(e.target===document.getElementById('modal-'+id)) closeModal(id);
+}
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+    document.querySelectorAll('.modal-overlay.open').forEach(function(m){
+      m.classList.remove('open');
+    });
+    document.body.style.overflow='';
+  }
+});
+document.querySelector('.toc-title span').addEventListener('click',function(){
+  var list=document.querySelector('.toc ol');
+  if(list.style.display==='none'){list.style.display='';this.textContent='[hide]';}
+  else{list.style.display='none';this.textContent='[show]';}
+});
+</script>
+</body>
+</html>
